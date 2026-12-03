@@ -24,11 +24,11 @@ def get_peak_info(df, feature_type = 'peak', verbose = False):
     """
     factor = 1 if feature_type == "peak" else -1
 
-    threshold=[0.0,.1]
-    distance=30
+    threshold=[0.0,.1] # [min, max] height difference between peak and neighbors
+    distance=30 # minimum distance (in samples) between adjacent extracted features
     prominence=0.1
-    width=30
-    rel_height=0.5 # width evaluated at half height
+    width=30 # minimum width (in samples) of extracted features
+    rel_height=0.5 # the width evaluated at half height
 
 
     peak_indicies, peak_properties = scipy.signal.find_peaks(
